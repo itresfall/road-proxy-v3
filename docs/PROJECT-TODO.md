@@ -6,6 +6,9 @@ Bu liste mevcut kod, dokumanlar, test durumu ve son GZDoom/Lethal Company deneyl
 
 ## Mevcut Durum
 
+- v0.2.1: tek client icinde TCP + UDP destegi ve deneysel 7 Days to Die profili eklendi.
+- SOTF plugin/config dosyalari korunuyor; uc client ve uc UDP rotasi icin otomatik regresyon testi eklendi. Yeni oyun ici kabul testi yapilmadi.
+
 - `go test ./...` geciyor.
 - TCP tarafi pratik kullanimda olgun.
 - UDP tarafi GZDoom ve Lethal Company gibi gercek oyun senaryolarinda deger uretmeye basladi.
@@ -19,7 +22,7 @@ Bu liste mevcut kod, dokumanlar, test durumu ve son GZDoom/Lethal Company deneyl
 - Pakete `configs`, `plugins`, `scripts`, binaryler, README, CHANGELOG ve `VERSION.txt` giriyor.
 - Paketleme basinda eski `road-proxy-v3_*.zip` ve `.sha256` assetleri temizleniyor.
 - Binary versiyon bilgisi eklendi: `--version`, build tarihi, commit/hash ve manuel `ROAD_VERSION`.
-- Versiyonlama stratejisi SemVer olarak belirlendi; gelistirme build varsayilani `0.2.0-dev`.
+- Versiyonlama stratejisi SemVer olarak belirlendi; gelistirme build varsayilani `0.2.1-dev`.
 - `CHANGELOG.md` eklendi ve release notlari buradan takip edilecek.
 - `SECURITY.md`, `CONTRIBUTING.md` ve `docs/RELEASE-CHECKLIST.md` eklendi.
 - README icine minimum Go surumu yazildi: Go 1.23+.

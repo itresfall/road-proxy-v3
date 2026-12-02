@@ -261,7 +261,7 @@ func TestLoadClientAcceptsUDPListeners(t *testing.T) {
 	}
 }
 
-func TestLoadClientRejectsUDPListenersForTCP(t *testing.T) {
+func TestLoadClientAcceptsUDPListenersForTCP(t *testing.T) {
 	root := t.TempDir()
 	path := filepath.Join(root, "client.json")
 
@@ -276,8 +276,12 @@ func TestLoadClientRejectsUDPListenersForTCP(t *testing.T) {
 		t.Fatalf("write client config failed: %v", err)
 	}
 
-	if _, err := LoadClient(path); err == nil {
-		t.Fatal("expected udp_listeners with tcp listen_network to fail")
+	cfg, err := LoadClient(path)
+	if err != nil {
+		t.Fatalf("load client config failed: %v", err)
+	}
+	if len(cfg.UDPListeners) != 1 || cfg.UDPListeners[0].Target != "game" {
+		t.Fatalf("unexpected udp listeners: %#v", cfg.UDPListeners)
 	}
 }
 

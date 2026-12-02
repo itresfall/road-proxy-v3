@@ -1,0 +1,42 @@
+{
+  "schema_version": "compat_profile.v1",
+  "id": "7-days-to-die",
+  "display_name": "7 Days to Die dedicated server (experimental)",
+  "road_scope": "direct_lan_local_port_only",
+  "steam_lobby_supported": false,
+  "requires_game_launch_args": false,
+  "match": [
+    "7 days to die",
+    "7daystodie",
+    "7 days to die dedicated server"
+  ],
+  "exe_names": [
+    "7DaysToDie.exe",
+    "7DaysToDieServer.exe"
+  ],
+  "steam_app_ids": [251570, 294420],
+  "exe_hashes": {},
+  "plugin_name": "7-days-to-die",
+  "network": "tcp",
+  "target_host": "127.0.0.1",
+  "target_port": 26900,
+  "client_listen_port": 26900,
+  "udp_peer_broadcast": false,
+  "udp_reply_policy": "same_ip",
+  "known_ports": [
+    { "network": "tcp", "port": 26900, "role": "query", "notes": "Documented game-details query port." },
+    { "network": "udp", "port": 26900, "role": "server-list", "notes": "Documented Steam master-server-list interface." },
+    { "network": "udp", "port": 26901, "role": "steam-communication", "notes": "Documented Steam communication port." },
+    { "network": "udp", "port": 26902, "role": "game", "notes": "Documented LiteNetLib game port." },
+    { "network": "udp", "port": 26903, "role": "reserved", "notes": "Currently documented as unused; included as a join compatibility precaution." }
+  ],
+  "note_keys": [
+    "studio.profile.7d2d.note.direct",
+    "studio.profile.7d2d.note.multi_port",
+    "studio.profile.7d2d.note.unverified"
+  ],
+  "launch_advice_keys": [
+    "studio.profile.7d2d.launch.server",
+    "studio.profile.7d2d.launch.client"
+  ]
+}

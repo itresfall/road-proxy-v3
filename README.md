@@ -10,7 +10,7 @@ For most users, use the interactive menu binary first.
 
 On Windows:
 
-1. Download `road-proxy-v3_v0.2.0_windows_amd64.zip` from the latest release.
+1. Download `road-proxy-v3_v0.2.1_windows_amd64.zip` from the latest release.
 2. Extract the zip.
 3. Run `road-proxy.exe`.
 4. Use the menu:
@@ -57,7 +57,7 @@ Linux builds are command-line binaries. Many desktop environments will not run t
 
 Simple way:
 
-1. Extract `road-proxy-v3_v0.2.0_linux_amd64.zip` or the matching ARM64 zip.
+1. Extract `road-proxy-v3_v0.2.1_linux_amd64.zip` or the matching ARM64 zip.
 2. Open a terminal.
 3. Drag the built `road-proxy` file into the terminal so the full path appears.
 4. Press Enter.
@@ -75,10 +75,10 @@ Use `linux_amd64` for normal Intel/AMD Linux PCs. Use `linux_arm64` for ARM64 sy
 
 | File | Use |
 | --- | --- |
-| `road-proxy-v3_v0.2.0_windows_amd64.zip` | Normal Windows PCs. Start with `road-proxy.exe`. |
-| `road-proxy-v3_v0.2.0_windows_arm64.zip` | Windows on ARM64. Experimental until more hardware testing exists. |
-| `road-proxy-v3_v0.2.0_linux_amd64.zip` | Normal Linux PCs/servers. Run from terminal. |
-| `road-proxy-v3_v0.2.0_linux_arm64.zip` | ARM64 Linux servers/devices. Run from terminal. |
+| `road-proxy-v3_v0.2.1_windows_amd64.zip` | Normal Windows PCs. Start with `road-proxy.exe`. |
+| `road-proxy-v3_v0.2.1_windows_arm64.zip` | Windows on ARM64. Experimental until more hardware testing exists. |
+| `road-proxy-v3_v0.2.1_linux_amd64.zip` | Normal Linux PCs/servers. Run from terminal. |
+| `road-proxy-v3_v0.2.1_linux_arm64.zip` | ARM64 Linux servers/devices. Run from terminal. |
 | `*.sha256` | Checksum files for verifying downloads. |
 
 ## What It Does
@@ -104,6 +104,7 @@ Use `linux_amd64` for normal Intel/AMD Linux PCs. Use `linux_arm64` for ARM64 sy
 | --- | --- | --- |
 | `minecraft` | TCP | Minecraft Java/direct TCP services. |
 | `minecraft-bedrock-udp` | UDP | Minecraft Bedrock/RakNet UDP. |
+| `7-days-to-die` | TCP + UDP | Experimental dedicated server profile: TCP `26900`, UDP `26900`-`26903`. Requires an updated ROAD client. |
 | `ddnet-udp` | UDP | Recommended free UDP baseline test game. |
 | `gzdoom-udp` | UDP | GZDoom direct UDP. Use `-netmode 1` for 3+ players. |
 | `sven-coop-udp` | UDP | Sven Co-op/GoldSrc direct server traffic. |
@@ -125,6 +126,7 @@ Full documentation lives in [`docs/`](./docs/). Key starting points:
 - [Cloudflare integration](./docs/CLOUDFLARE-INTEGRATION.md) - TryCloudflare, named tunnels, and limits.
 - [Linux deployment](./docs/LINUX-DEPLOYMENT.md) - Linux server deployment notes.
 - [UDP diagnostics](./docs/UDP-MULTIPLAYER-DIAGNOSIS.md) - how to reason about UDP game issues.
+- [7 Days to Die dedicated server](./docs/7-DAYS-TO-DIE-ROAD.md) - mixed TCP/UDP setup and timeout troubleshooting.
 - [Sons Of The Forest UDP acceptance](./docs/SONS-OF-THE-FOREST-UDP-ACCEPTANCE.md) - multi-port field test notes.
 - [UDP check tool](./docs/UDP-CHECK.md) - synthetic UDP test flow without depending on a real game.
 - [Plugin Studio](./docs/CONFIG-PLUGIN-SYSTEM.md) - config and plugin profile model.
@@ -154,7 +156,7 @@ Linux build from PowerShell:
 Cross-platform release packages:
 
 ```powershell
-$env:ROAD_VERSION = "0.2.0"
+$env:ROAD_VERSION = "v0.2.1"
 ./scripts/build-cross.ps1 -Package -IncludeWindowsArm64 -IncludeLinuxArm64
 ```
 

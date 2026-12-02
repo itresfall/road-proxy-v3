@@ -2,8 +2,23 @@
 
 All notable release-facing changes should be recorded in this file.
 
-This project uses SemVer for tagged releases. Development builds use `0.2.0-dev`
+This project uses SemVer for tagged releases. Development builds use `0.2.1-dev`
 unless `ROAD_VERSION` is set during build.
+
+## v0.2.1 - 2026-12-03
+
+- Added simultaneous TCP and named UDP listeners in one ROAD client while
+  preserving the existing UDP-only and TCP-only routing paths.
+- Added an experimental 7 Days to Die dedicated-server profile for TCP 26900
+  and UDP 26900-26903, with menu presets, Plugin Studio metadata, and timeout
+  troubleshooting. Real game login and remote multiplayer remain unverified.
+- Fixed the Public Server Wizard silently falling back to a TCP-only client
+  config when an explicit game template fails to load.
+- Added mixed TCP/UDP labels to the normal game-selection menu.
+- Kept the Sons Of The Forest plugin and config files unchanged. Added a
+  regression test using its real three-port profile with three concurrent ROAD
+  clients and binary payload checks on all routes. This is an automated
+  transport test, not a new in-game acceptance session.
 
 ## v0.2.0 - 2026-08-05
 

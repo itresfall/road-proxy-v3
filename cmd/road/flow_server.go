@@ -219,6 +219,9 @@ func loadMenuPlugins(pluginRoot string) ([]menuPlugin, error) {
 			Target struct {
 				Network string `json:"network"`
 			} `json:"target"`
+			Targets []struct {
+				Network string `json:"network"`
+			} `json:"targets"`
 			Menu struct {
 				ServerConfig string `json:"server_config"`
 				ClientConfig string `json:"client_config"`
@@ -237,10 +240,19 @@ func loadMenuPlugins(pluginRoot string) ([]menuPlugin, error) {
 		if network == "" {
 			network = "tcp"
 		}
+		networks := map[string]bool{network: true}
+		for _, target := range raw.Targets {
+			networks[strings.ToLower(strings.TrimSpace(target.Network))] = true
+		}
+		networkLabel := network
+		if networks["tcp"] && networks["udp"] {
+			networkLabel = "tcp+udp"
+		}
 
 		plugins = append(plugins, menuPlugin{
 			Name:           name,
 			TargetNetwork:  network,
+			NetworkLabel:   networkLabel,
 			ServerTemplate: strings.TrimSpace(raw.Menu.ServerConfig),
 			ClientTemplate: strings.TrimSpace(raw.Menu.ClientConfig),
 		})
@@ -261,7 +273,10 @@ func promptPluginSelection(reader *bufio.Reader, plugins []menuPlugin, defaultPl
 			mark = "*"
 			defIdx = i + 1
 		}
-		net := plugins[i].TargetNetwork
+		net := plugins[i].NetworkLabel
+		if net == "" {
+			net = plugins[i].TargetNetwork
+		}
 		if net == "" {
 			net = "tcp"
 		}

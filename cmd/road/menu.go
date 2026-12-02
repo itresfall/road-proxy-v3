@@ -154,6 +154,7 @@ func readChoice(reader *bufio.Reader, prompt string, min, max, def int) (int, er
 type menuPlugin struct {
 	Name           string
 	TargetNetwork  string
+	NetworkLabel   string
 	ServerTemplate string
 	ClientTemplate string
 }

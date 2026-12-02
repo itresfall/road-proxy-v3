@@ -200,9 +200,6 @@ func (c *ClientConfig) NormalizeWithOptions(options ClientNormalizeOptions) erro
 	default:
 		return fmt.Errorf("invalid client.listen_network: must be tcp or udp")
 	}
-	if len(c.UDPListeners) > 0 && c.ListenNetwork != "udp" {
-		return fmt.Errorf("invalid client.udp_listeners: only valid when listen_network is udp")
-	}
 	if err := normalizeUDPListeners(c.UDPListeners); err != nil {
 		return err
 	}

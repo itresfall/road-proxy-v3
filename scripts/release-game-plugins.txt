@@ -1,6 +1,7 @@
 # Plugin directories shipped in release/build outputs.
 # Source-only diagnostics such as udp-sync-stress stay in the repository but are
 # intentionally excluded from user-facing packages.
+7-days-to-die
 ddnet-udp
 gzdoom-udp
 lethal-company-udp

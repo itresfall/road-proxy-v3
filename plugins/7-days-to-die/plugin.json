@@ -1,0 +1,88 @@
+{
+  "schema_version": "v1",
+  "name": "7-days-to-die",
+  "version": "0.1.1-experimental",
+  "description": "Experimental 7 Days to Die dedicated-server TCP/UDP profile",
+  "author": "road-community",
+  "protocols": {
+    "supported": ["tcp", "udp", "websocket"]
+  },
+  "target": {
+    "network": "tcp",
+    "address": "127.0.0.1:26900",
+    "role": "query",
+    "notes": "Documented default TCP query port."
+  },
+  "targets": [
+    {
+      "id": "server-list",
+      "network": "udp",
+      "address": "127.0.0.1:26900",
+      "role": "master-server-list",
+      "notes": "Documented default UDP server-list interface."
+    },
+    {
+      "id": "steam-comms",
+      "network": "udp",
+      "address": "127.0.0.1:26901",
+      "role": "steam-communication",
+      "notes": "Documented default Steam communication port."
+    },
+    {
+      "id": "game",
+      "network": "udp",
+      "address": "127.0.0.1:26902",
+      "role": "game",
+      "notes": "Documented default LiteNetLib game port."
+    },
+    {
+      "id": "reserved",
+      "network": "udp",
+      "address": "127.0.0.1:26903",
+      "role": "reserved",
+      "notes": "Currently documented as unused, but may be needed when joining."
+    }
+  ],
+  "menu": {
+    "server_config": "configs/server-7-days-to-die.json",
+    "client_config": "configs/client-7-days-to-die.json"
+  },
+  "capabilities": {
+    "supports_reconnect": true,
+    "supports_multiplex": true
+  },
+  "compatibility": {
+    "status": "experimental",
+    "tested_players": 0,
+    "known_ports": [
+      { "network": "tcp", "port": 26900, "role": "query", "notes": "Documented game-details query port." },
+      { "network": "udp", "port": 26900, "role": "server-list", "notes": "Documented Steam master-server-list interface." },
+      { "network": "udp", "port": 26901, "role": "steam-communication", "notes": "Documented Steam communication port." },
+      { "network": "udp", "port": 26902, "role": "game", "notes": "Documented LiteNetLib game port." },
+      { "network": "udp", "port": 26903, "role": "reserved", "notes": "Currently unused according to server docs; included because joining may still require it." }
+    ],
+    "notes": [
+      "Experimental profile based on documented default ports; no 7 Days to Die game session has been verified through ROAD.",
+      "Both PCs need a ROAD build that supports TCP plus udp_listeners. Older builds can omit UDP when generating public client configs.",
+      "Keep LiteNetLib enabled on the dedicated server. SteamNetworking can remain disabled for direct IP connections.",
+      "Use a direct IP connection through the ROAD client listeners. ROAD does not replace the Steam/EOS server browser, lobby, relay, or authentication transports.",
+      "The UDP 26903 target is included as a compatibility precaution; server documentation currently marks it unused."
+    ]
+  },
+  "runtime": {
+    "type": "json",
+    "mode": "passthrough",
+    "enable_obfuscation": false,
+    "udp_peer_broadcast": false,
+    "udp_reply_policy": "same_ip",
+    "client_pipeline": [],
+    "server_pipeline": []
+  },
+  "studio": {
+    "process_name": "7DaysToDieServer",
+    "notes": [
+      "Experimental only; confirm the game traffic uses the documented fixed ports before treating this profile as compatible.",
+      "Keep the game server targets on 127.0.0.1 when ROAD runs on the same host."
+    ]
+  }
+}

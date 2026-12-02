@@ -142,9 +142,15 @@ func writePublicClientConfig(layout app.RuntimeLayout, selected menuPlugin, endp
 	clientCfg := config.DefaultClient()
 	templateRel := strings.TrimSpace(selected.ClientTemplate)
 	if templateRel != "" {
-		if loaded, err := config.LoadClient(resolveRuntimePath(layout, templateRel)); err == nil {
-			clientCfg = loaded
+		templatePath := resolveRuntimePath(layout, templateRel)
+		loaded, err := config.LoadClientWithOptions(templatePath, config.ClientNormalizeOptions{
+			ValidateServerWSURL:    false,
+			AllowMissingEnvSecrets: true,
+		})
+		if err != nil {
+			return "", fmt.Errorf(msg("config.template_load_failed"), templatePath, err)
 		}
+		clientCfg = loaded
 	}
 	clientCfg.ServerWSURL = endpoint
 	clientCfg.PluginName = selected.Name

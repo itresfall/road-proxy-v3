@@ -1,0 +1,44 @@
+{
+  "tcp": {
+    "listen_addr": "127.0.0.1:0",
+    "buffer_size": 32768,
+    "dial_timeout": "5s",
+    "keep_alive_period": "30s"
+  },
+  "http": {
+    "enabled": true,
+    "listen_addr": "127.0.0.1:8080",
+    "ws_endpoint": "/ws",
+    "auth_token": "",
+    "auth_tokens": [],
+    "auth_header": "X-ROAD-Token",
+    "ws_idle_timeout": "10m0s",
+    "ws_ping_interval": "30s",
+    "max_ws_message_bytes": 1048576,
+    "enable_compression": false,
+    "read_timeout": "10s",
+    "write_timeout": "10s",
+    "handshake_timeout": "5s",
+    "read_header_timeout": "5s",
+    "max_header_bytes": 1048576
+  },
+  "control": {
+    "enabled": false,
+    "listen_addr": "127.0.0.1:8081",
+    "read_timeout": "10s",
+    "write_timeout": "10s",
+    "read_header_timeout": "5s",
+    "max_header_bytes": 1048576
+  },
+  "plugins": {
+    "dir": "plugins",
+    "enabled": ["7-days-to-die"]
+  },
+  "logging": { "format": "text" },
+  "udp_record": {
+    "enabled": false,
+    "path": "logs/udp-record-7-days-to-die-server.jsonl",
+    "duration": "30s",
+    "max_events": 5000
+  }
+}

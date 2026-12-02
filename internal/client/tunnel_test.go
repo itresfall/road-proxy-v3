@@ -1,13 +1,68 @@
 package client
 
 import (
+	"context"
 	"errors"
+	"io"
+	"log"
+	"net"
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"road-proxy-v3/internal/config"
 )
+
+func TestMixedListenersReleaseOnBindError(t *testing.T) {
+	for _, blocked := range []string{"tcp", "udp"} {
+		t.Run(blocked, func(t *testing.T) {
+			tcp, err := net.Listen("tcp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer tcp.Close()
+			udp, err := net.ListenPacket("udp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer udp.Close()
+			cfg := config.DefaultClient()
+			cfg.ListenAddr = tcp.Addr().String()
+			cfg.UDPListeners = []config.UDPListener{{ListenAddr: udp.LocalAddr().String(), Target: "game"}}
+			if blocked == "tcp" {
+				_ = udp.Close()
+			} else {
+				_ = tcp.Close()
+			}
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			done := make(chan error, 1)
+			go func() { done <- New(cfg, log.New(io.Discard, "", 0)).Start(ctx) }()
+			select {
+			case err := <-done:
+				if err == nil || !strings.Contains(err.Error(), "listen") {
+					t.Fatalf("expected bind error, got %v", err)
+				}
+			case <-time.After(3 * time.Second):
+				cancel()
+				t.Fatal("mixed client did not stop after a listener failed")
+			}
+			_ = tcp.Close()
+			_ = udp.Close()
+			tcpAgain, err := net.Listen("tcp", cfg.ListenAddr)
+			if err != nil {
+				t.Fatalf("TCP listener leaked: %v", err)
+			}
+			defer tcpAgain.Close()
+			udpAgain, err := net.ListenPacket("udp", cfg.UDPListeners[0].ListenAddr)
+			if err != nil {
+				t.Fatalf("UDP listener leaked: %v", err)
+			}
+			defer udpAgain.Close()
+		})
+	}
+}
 
 func TestBuildWSURLAddsPluginQuery(t *testing.T) {
 	cfg := config.DefaultClient()

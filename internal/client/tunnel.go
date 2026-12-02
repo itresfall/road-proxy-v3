@@ -79,12 +79,33 @@ func New(cfg *config.ClientConfig, logger *log.Logger) *Tunnel {
 func (t *Tunnel) Start(ctx context.Context) error {
 	switch t.cfg.ListenNetwork {
 	case "tcp":
+		if len(t.cfg.UDPListeners) > 0 {
+			return t.startTCPAndUDP(ctx)
+		}
 		return t.startTCP(ctx)
 	case "udp":
 		return t.startUDP(ctx)
 	default:
 		return fmt.Errorf("unsupported listen_network %q", t.cfg.ListenNetwork)
 	}
+}
+
+func (t *Tunnel) startTCPAndUDP(ctx context.Context) error {
+	childCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	errCh := make(chan error, 2)
+	go func() {
+		errCh <- t.startTCP(childCtx)
+	}()
+	go func() {
+		errCh <- t.startUDP(childCtx)
+	}()
+
+	firstErr := <-errCh
+	cancel()
+	<-errCh
+	return firstErr
 }
 
 func (t *Tunnel) startTCP(ctx context.Context) error {
